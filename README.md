@@ -1,5 +1,7 @@
 # Eco Footprint Calculator
 
+Site: https://progervadim.github.io/eco-footprint-calculator/#calculator
+
 A responsive, dark-themed carbon footprint calculator for individuals, schools, and companies. The app estimates annual carbon footprint per person in kg CO₂e and identifies the top three reduction actions with the highest estimated impact.
 
 ## Features
