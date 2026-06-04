@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A responsive carbon footprint calculator for individuals, schools, and companies." />
+  <title>Eco Footprint Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+  <header class="hero" aria-labelledby="page-title">
+    <nav class="topbar" aria-label="Main navigation">
+      <div class="brand" aria-label="Eco Footprint Calculator home">
+        <span class="brand-mark" aria-hidden="true">◍</span>
+        <span>EcoFootprint</span>
+      </div>
+      <a class="nav-link" href="#calculator">Calculate</a>
+    </nav>
+
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">For people, schools, and companies</p>
+        <h1 id="page-title">Estimate your carbon footprint and find your biggest reduction opportunity.</h1>
+        <p class="hero-text">
+          Enter transport, food, electricity, electronics, and plastic waste habits. The calculator estimates annual kg CO₂e per person and recommends the top three actions with the highest potential impact.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#calculator">Start calculation</a>
+          <a class="button secondary" href="#results">View results area</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Calculator highlights">
+        <div class="metric-card">
+          <span class="metric-label">Output</span>
+          <strong>kg CO₂e/year</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Model</span>
+          <strong>Normalized score</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Focus</span>
+          <strong>Maximum reduction</strong>
+        </div>
+      </aside>
+    </section>
+  </header>
+
+  <main>
+    <section id="calculator" class="section calculator-section" aria-labelledby="calculator-title">
+      <div class="section-heading">
+        <p class="eyebrow">Calculator</p>
+        <h2 id="calculator-title">Enter your yearly lifestyle data</h2>
+        <p>Use approximate values if you are not sure. All results are estimates and are calculated per person.</p>
+      </div>
+
+      <form id="footprintForm" class="calculator-form" novalidate>
+        <fieldset class="panel">
+          <legend>Audience</legend>
+          <div class="input-grid audience-grid" role="radiogroup" aria-label="Audience type">
+            <label class="choice-card">
+              <input type="radio" name="audience" value="individual" checked>
+              <span>Individual</span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="audience" value="school">
+              <span>School</span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="audience" value="company">
+              <span>Company</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Transport</legend>
+          <div class="input-grid">
+            <label>
+              Car distance per week, km
+              <input id="carKm" type="number" min="0" step="1" value="80" inputmode="decimal" aria-describedby="carHelp">
+              <small id="carHelp">Includes private car travel.</small>
+            </label>
+            <label>
+              Average car fuel use, L/100 km
+              <input id="carFuel" type="number" min="0" step="0.1" value="7" inputmode="decimal">
+            </label>
+            <label>
+              Electric car distance per week, km
+              <input id="evKm" type="number" min="0" step="1" value="0" inputmode="decimal">
+            </label>
+            <label>
+              Motorcycle distance per week, km
+              <input id="motorcycleKm" type="number" min="0" step="1" value="0" inputmode="decimal">
+            </label>
+            <label>
+              Bus distance per week, km
+              <input id="busKm" type="number" min="0" step="1" value="30" inputmode="decimal">
+            </label>
+            <label>
+              Train distance per week, km
+              <input id="trainKm" type="number" min="0" step="1" value="20" inputmode="decimal">
+            </label>
+            <label>
+              Metro distance per week, km
+              <input id="metroKm" type="number" min="0" step="1" value="10" inputmode="decimal">
+            </label>
+            <label>
+              Bicycle distance per week, km
+              <input id="bikeKm" type="number" min="0" step="1" value="15" inputmode="decimal">
+            </label>
+            <label>
+              Walking distance per week, km
+              <input id="walkKm" type="number" min="0" step="1" value="10" inputmode="decimal">
+            </label>
+            <label>
+              Flights per year
+              <select id="flightLevel" aria-label="Flights per year">
+                <option value="none">No flights</option>
+                <option value="low" selected>1 short return trip</option>
+                <option value="medium">2 medium return trips</option>
+                <option value="high">1 long return trip + 2 short trips</option>
+                <option value="veryHigh">Frequent flying</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Food</legend>
+          <div class="input-grid">
+            <label>
+              Diet type
+              <select id="dietType" aria-label="Diet type">
+                <option value="vegan">Vegan</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="mixed" selected>Mixed diet</option>
+                <option value="highMeat">High-meat diet</option>
+              </select>
+            </label>
+            <label>
+              Food waste level
+              <select id="foodWaste" aria-label="Food waste level">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Electricity</legend>
+          <div class="input-grid">
+            <label>
+              People sharing electricity use
+              <input id="people" type="number" min="1" step="1" value="1" inputmode="numeric">
+            </label>
+            <label>
+              Monthly electricity use
+              <select id="electricityLevel" aria-label="Monthly electricity usage level">
+                <option value="low">Low, about 120 kWh</option>
+                <option value="average" selected>Average, about 250 kWh</option>
+                <option value="high">High, about 450 kWh</option>
+                <option value="veryHigh">Very high, about 700 kWh</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Electronics</legend>
+          <div class="input-grid">
+            <label>
+              Approximate electronics spending per month, USD
+              <input id="electronicsSpend" type="number" min="0" step="10" value="50" inputmode="decimal">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Plastic waste</legend>
+          <div class="input-grid">
+            <label>
+              Plastic use level
+              <select id="plasticLevel" aria-label="Plastic use level">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="button primary">Calculate footprint</button>
+          <button type="reset" class="button ghost">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" class="section results-section" aria-live="polite" aria-labelledby="results-title">
+      <div class="section-heading">
+        <p class="eyebrow">Results</p>
+        <h2 id="results-title">Your footprint summary</h2>
+        <p>Press Calculate to generate your personalized estimate.</p>
+      </div>
+
+      <div class="results-grid">
+        <article class="result-card total-card">
+          <span class="metric-label">Estimated annual footprint</span>
+          <div class="total-number"><span id="totalFootprint">—</span><small>kg CO₂e</small></div>
+          <p id="impactLevel" class="impact-pill">Waiting for input</p>
+          <p id="audienceMessage" class="muted">Choose an audience type and calculate your result.</p>
+        </article>
+
+        <article class="result-card chart-card">
+          <div class="card-header">
+            <h3>Category share</h3>
+            <span id="largestCategory">—</span>
+          </div>
+          <canvas id="footprintChart" width="360" height="360" role="img" aria-label="Pie chart showing carbon footprint category shares"></canvas>
+          <div id="chartLegend" class="chart-legend"></div>
+        </article>
+      </div>
+
+      <div class="details-grid" id="categoryBreakdown" aria-label="Category breakdown"></div>
+
+      <article class="panel recommendation-panel">
+        <div class="card-header">
+          <h3>Top 3 recommended actions</h3>
+          <span>Sorted by potential impact</span>
+        </div>
+        <ol id="recommendations" class="recommendations-list">
+          <li>Calculate your footprint to see recommended actions.</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with HTML, CSS, and JavaScript. Designed for GitHub Pages.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
